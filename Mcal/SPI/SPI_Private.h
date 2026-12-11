@@ -8,77 +8,25 @@
 #ifndef MCAL_SPI_SPI_PRIVATE_H_
 #define MCAL_SPI_SPI_PRIVATE_H_
 
-         _
-
 #include <stdint.h>
+#include "../../Common/BitMath.h"
+#include "../../Common/Definition.h"
+#include "../../Common/StdTypes.h"
+#include "../Atmega32Registers.h"
+#include "../DIO/DIO_Interface.h"
+#include "SPI_Private.h"      /* Private first: Config uses its constants */
+#include "SPI_Config.h"
 
-/* ================= SPI Register Bits ================= */
-typedef enum
-{
-    /* SPCR Bits (Sequential from Bit 0 to 7) */
-    SPR0,       /* Bit 0: SPI Clock Rate Select 0 */
-    SPR1,       /* Bit 1: SPI Clock Rate Select 1 */
-    CPHA,       /* Bit 2: Clock Phase */
-    CPOL,       /* Bit 3: Clock Polarity */
-    MSTR,       /* Bit 4: Master/Slave Select */
-    DORD,       /* Bit 5: Data Order */
-    SPE,        /* Bit 6: SPI Enable */
-    SPIE,       /* Bit 7: SPI Interrupt Enable */
+void    SPI_Init(void);
+void    SPI_SetClock(uint8_t Divider);                         /* Spi_Div2 ... Spi_Div128 */
+void    SPI_SelectSlave(uint8_t SlaveGroup, uint8_t SlavePin);     /* pin low  */
+void    SPI_DeSelectSlave(uint8_t SlaveGroup, uint8_t SlavePin);   /* pin high */
 
-    /* SPSR Bits (Explicit assignment due to reserved bits in between) */
-    SPI2X = 0,  /* Bit 0: Double SPI Speed Bit */
-    WCOL  = 6,  /* Bit 6: Write Collision Flag */
-    SPIF  = 7   /* Bit 7: SPI Interrupt Flag */
-
-} SPI_BitName_t;
-
-
-/* ============== Configuration Options ============== */
-
-typedef enum
-{
-	SPI_MASTER,
-	SPI_SLAVE
-}SPI_MODE_t;
-
-typedef enum
-{
-	SMSB_First,
-	LSB_First
-}SPI_DataOrder_t;
-
-typedef enum
-{
-	Rising_Falling,
-	Falling_Rising
-}SPI_CLKPolarity_t;
-
-typedef enum
-{
-	Sample_Leading,
-	Sample_Trailing
-}SPI_CLKPhase_t;
-
-typedef enum
-{
-	SPI_IntEnable,
-	SPI_IntDisable
-}SPI_InerruptState_t;
-
-typedef enum
-{
-	SPI_DoubleSpeedEnable,
-	SPI_DoubleSpeedDisable
-}SPI_DoubleSpeed_t;
-
-typedef enum
-{
-	SPI_CLKDiv4,
-	SPI_CLKDiv16,
-	SPI_CLKDiv64,
-	SPI_CLKDiv128
-}SPI_CLKDivision_t;
-
-
+/* each returns Spi_NoError, Spi_TimeOutError or Spi_NullPointerError */
+uint8_t SPI_TransmitReceive(uint8_t TXData, uint8_t *RXData);
+uint8_t SPI_Transmit(uint8_t TXData);
+uint8_t SPI_Receive(uint8_t *RXData);                          /* sends dummy 0xFF */
+uint8_t SPI_TransmitBlock(const uint8_t *Buf, uint16_t Len);
+uint8_t SPI_ReceiveBlock(uint8_t *Buf, uint16_t Len);
 
 #endif /* MCAL_SPI_SPI_PRIVATE_H_ */
