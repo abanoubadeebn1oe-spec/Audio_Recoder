@@ -11,7 +11,6 @@
 #include <util/delay.h>
 #include "../../Hal/SD_Card/SD_Interface.h"
 #include "../../Hal/LCD/LCD_Interface.h"
-#include "SdTest.h"
 
 #define SdTest_Sector       1000UL   /* raw test area: this sector up to +13 */
 #define SdTest_MultiCount   4U
