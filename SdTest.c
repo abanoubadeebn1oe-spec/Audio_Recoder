@@ -6,15 +6,6 @@
  */
 
 
-#include <util/delay.h>
-#include "../../Hal/SD_Card/SD_Interface.h"
-#include "../../Hal/LCD/LCD_Interface.h"
-#include "SdTest.h"
-
-#define SdTest_Sector       1000UL   /* raw test area: this sector up to +13 */
-#define SdTest_MultiCount   4U
-#define SdTest_VerifyError  100U
-#define SdTest_UnsafeError  101U
 
 static uint8_t Buf[Sd_BlockSize];
 
